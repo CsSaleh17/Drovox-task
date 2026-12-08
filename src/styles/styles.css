@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  direction: rtl;
+  background: #f4f6f8;
+  color: #182b32;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.app-layout {
+  max-width: 1040px;
+  margin: 32px auto;
+  padding: 0 24px 32px;
+}
+
+.dashboard, .trip-section {
+  background: #fff;
+  border: 1px solid #e1e7e9;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.dashboard-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5eaed;
+}
+
+.dashboard-title, .trip-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.dashboard-subtitle, .trip-count {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.dashboard-brand {
+  background: #153d36;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: bold;
+}
+
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding-top: 18px;
+}
+
+.dashboard-date, .dashboard-time {
+  margin: 0;
+  font-size: 14px;
+  font-weight: normal;
+  color: #64748b;
+}
+
+.summary-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 18px;
+}
+
+.summary-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #e1e7e9;
+  border-radius: 12px;
+  color: #526273;
+  font-size: 14px;
+}
+
+.summary-count {
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.summary-scheduled .summary-count { color: #64748b; }
+.summary-assigned .summary-count { color: #2563eb; }
+.summary-progress .summary-count { color: #a16207; }
+.summary-completed .summary-count { color: #15803d; }
+.summary-cancelled .summary-count { color: #dc2626; }
+.summary-upcoming .summary-count { color: #153d36; }
+
+.trip-section { margin-top: 20px; }
+
+.trip-nav {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.trip-filters {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+
+.trip-search, .trip-filter {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5df;
+  border-radius: 8px;
+  background: #fff;
+  color: #182b32;
+  font: inherit;
+}
+
+.trip-search:focus, .trip-filter:focus, .button:focus-visible {
+  outline: 2px solid #28796b;
+  outline-offset: 2px;
+}
+
+.trip-list {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #dfe6ea;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.trip-header, .trip-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trip-id, .trip-name, .trip-time, .trip-passengers, .trip-price, .trip-route, .trip-driver { margin: 0; }
+.trip-id { color: #64748b; font-size: 12px; }
+.trip-name { font-size: 18px; }
+.trip-status {
+  margin: 0;
+  padding: 5px 12px;
+  background: #eef2f5;
+  color: #475569;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.trip-time, .trip-passengers { color: #526273; }
+.trip-price { font-weight: bold; }
+.trip-route { background: #f4f6f8; padding: 10px 12px; border-radius: 8px; }
+.trip-driver { color: #475569; padding-top: 12px; border-top: 1px solid #e5eaed; }
+
+.button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  min-height: 44px;
+  background: #153d36;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.button:hover { background: #24584e; }
+.button:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 600px) {
+  .app-layout { margin: 12px auto; padding: 0 12px 20px; }
+  .dashboard, .trip-section { padding: 14px; border-radius: 12px; }
+  .dashboard-title, .trip-title { font-size: 19px; }
+  .dashboard-brand { padding: 8px 10px; font-size: 13px; }
+  .dashboard-nav { gap: 8px; }
+  .dashboard-summary { gap: 12px; }
+  .dashboard-date, .dashboard-time { font-size: 12px; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .summary-card { padding: 12px; font-size: 12px; }
+  .summary-count { font-size: 25px; }
+  .trip-filters { grid-template-columns: 1fr; gap: 8px; }
+  .trip-card { padding: 12px; gap: 12px; }
+  .trip-details { font-size: 13px; gap: 8px; }
+}
+
+/* Trip actions and status badges */
+.trip-actions, .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.trip-actions .button { font-size: 14px; }
+.button-secondary { background: #eef2f5; color: #334155; border: 1px solid #cbd5df; }
+.button-secondary:hover { background: #e2e8f0; }
+.button-danger-outline { background: #fff; color: #b91c1c; border: 1px solid #fecaca; }
+.button-danger-outline:hover { background: #fef2f2; }
+.button-danger { background: #b91c1c; }
+.button-danger:hover { background: #991b1b; }
+.status-scheduled { background: #eef2f5; color: #475569; }
+.status-assigned { background: #dbeafe; color: #1d4ed8; }
+.status-in_progress { background: #fef3c7; color: #92400e; }
+.status-completed { background: #dcfce7; color: #166534; }
+.status-cancelled { background: #fee2e2; color: #991b1b; }
+/* Dialogs */
+.modal-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: #182b3299; }
+.modal-panel { position: relative; width: min(100%, 540px); max-height: 85vh; max-height: 85dvh; overflow-y: auto; background: white; border: 1px solid #dfe6ea; border-radius: 16px; padding: 24px; box-shadow: 0 18px 60px #182b3240; }
+.modal-panel h1 { font-size: 20px; margin: 0 0 8px; line-height: 1.5; }
+.assign-driver > h1 { padding-inline-end: 65px; }
+.assign-driver > p, .cancel-description { color: #526273; margin: 0 0 18px; font-size: 14px; }
+.modal-close { position: absolute; inset-inline-end: 20px; top: 20px; background: #eef2f5; color: #334155; border: 0; border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; }
+.driver-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.driver-option { width: 100%; display: grid; gap: 4px; text-align: start; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 14px; overflow-wrap: anywhere; }
+.driver-option:hover { background: #dcfce7; }
+.driver-option:disabled { opacity: 1; background: #f8fafc; color: #475569; border-color: #e2e8f0; }
+.driver-name { font-size: 16px; font-weight: bold; }
+.driver-seats, .driver-reason { font-size: 13px; }
+.driver-reason { font-weight: bold; }
+.driver-option:disabled .driver-reason { color: #991b1b; }
+.cancel-panel { max-width: 440px; }
+.modal-actions { justify-content: flex-start; }
+.modal-close:focus-visible { outline: 2px solid #28796b; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .modal-panel { padding: 16px; }
+  .modal-close { top: 14px; inset-inline-end: 14px; }
+  .modal-panel h1 { font-size: 17px; }
+  .trip-actions .button { flex: 1 1 auto; padding-inline: 10px; }
+  .modal-actions .button { flex: 1 1 auto; }
+}
+
+/* Error and loading states */
+.error-overlay { z-index: 200; }
+.error-panel { max-width: 420px; text-align: center; display: grid; justify-items: center; gap: 14px; }
+.error-panel h1 { margin: 0; color: #991b1b; }
+.error-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fee2e2; color: #991b1b; font-size: 26px; font-weight: bold; }
+.error-message { margin: 0; color: #475569; overflow-wrap: anywhere; max-width: 100%; }
+.error-panel .button { width: 100%; }
+.loading-state { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 14px; color: #153d36; font-size: 14px; }
+.loading-spinner { width: 22px; height: 22px; flex: 0 0 22px; border: 3px solid #dfe6ea; border-top-color: #153d36; border-radius: 50%; animation: loading-spin .8s linear infinite; }
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loading-spinner { animation: none; } }
